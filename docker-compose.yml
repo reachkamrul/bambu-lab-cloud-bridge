@@ -1,0 +1,35 @@
+services:
+  bambuddy:
+    image: ghcr.io/maziggy/bambuddy:latest
+    container_name: bambuddy
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./backups:/app/backups
+      - ./timelapses:/app/timelapses
+    environment:
+      - TZ=Asia/Dhaka  # Change this to your timezone
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+# Available Timezones:
+# - America/New_York
+# - America/Los_Angeles
+# - America/Chicago
+# - America/Toronto
+# - Europe/London
+# - Europe/Paris
+# - Europe/Berlin
+# - Asia/Tokyo
+# - Asia/Shanghai
+# - Asia/Dubai
+# - Asia/Kolkata
+# - Asia/Dhaka
+# - Australia/Sydney
+# - Pacific/Auckland
+# Full list: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
